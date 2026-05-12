@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://bmainmenu001"]
+
+[ext_resource type="Script" uid="uid://ch7ycq7uy24nf" path="res://scenes/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://d0y8m4fwtb3fk" path="res://assets/textures/menu/menu_bg.png" id="2_menu_bg"]
+[ext_resource type="FontFile" uid="uid://dlgmfiabkgfeq" path="res://assets/fonts/Lora.ttf" id="3_font_lora"]
+[ext_resource type="FontFile" uid="uid://dfm02ewdloupu" path="res://assets/fonts/EBGaramond.ttf" id="4_font_garamond"]
+[ext_resource type="FontFile" uid="uid://c4prgiwx4hcun" path="res://assets/fonts/Lora-Italic.ttf" id="5_font_lora_italic"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_firefly"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 360, 1)
+direction = Vector3(0, -0.2, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, -1, 0)
+scale_min = 1.5
+scale_max = 4.0
+color = Color(0.95, 0.88, 0.35, 0.65)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mist"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 30, 1)
+spread = 8.0
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 30.0
+color = Color(0.75, 0.8, 0.85, 0.06)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_bg"]
+content_margin_left = 60.0
+content_margin_top = 30.0
+content_margin_right = 60.0
+content_margin_bottom = 30.0
+bg_color = Color(0.03, 0.02, 0.01, 0.55)
+border_width_bottom = 2
+border_color = Color(0.7, 0.55, 0.25, 0.35)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 60.0
+content_margin_top = 16.0
+content_margin_right = 60.0
+content_margin_bottom = 16.0
+bg_color = Color(0.08, 0.05, 0.02, 0.82)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.7, 0.55, 0.25, 0.55)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 60.0
+content_margin_top = 16.0
+content_margin_right = 60.0
+content_margin_bottom = 16.0
+bg_color = Color(0.18, 0.12, 0.04, 0.92)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.95, 0.75, 0.3, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control" unique_id=2078290789]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BlackBG" type="ColorRect" parent="." unique_id=165475167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 1)
+
+[node name="BackgroundTexture" type="TextureRect" parent="." unique_id=13571650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_menu_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FireflyParticles" type="GPUParticles2D" parent="." unique_id=1338419733]
+position = Vector2(640, 360)
+amount = 30
+lifetime = 5.0
+visibility_rect = Rect2(-640, -360, 1280, 720)
+process_material = SubResource("ParticleProcessMaterial_firefly")
+
+[node name="MistParticles" type="GPUParticles2D" parent="." unique_id=1233127736]
+position = Vector2(0, 580)
+amount = 10
+lifetime = 10.0
+visibility_rect = Rect2(-100, -200, 2100, 400)
+process_material = SubResource("ParticleProcessMaterial_mist")
+
+[node name="Vignette" type="ColorRect" parent="." unique_id=1089539866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.2)
+
+[node name="UI" type="Control" parent="." unique_id=371633786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = 62.0
+offset_right = -28.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="UI" unique_id=1817342692]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 250.0
+offset_right = 260.0
+offset_bottom = 420.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_bg")
+
+[node name="TitleContainer" type="VBoxContainer" parent="UI/TitlePanel" unique_id=491703335]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/TitlePanel/TitleContainer" unique_id=1169985822]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.36, 1)
+theme_override_colors/font_shadow_color = Color(0.4, 0.25, 0.08, 0.5)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("4_font_garamond")
+theme_override_font_sizes/font_size = 60
+text = "Đại Việt"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="UI/TitlePanel/TitleContainer" unique_id=152765851]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.68, 0.42, 0.85)
+theme_override_fonts/font = ExtResource("5_font_lora_italic")
+theme_override_font_sizes/font_size = 22
+text = "Huyền Thoại Tây Sơn"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="UI" unique_id=1258783150]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 480.0
+offset_right = 140.0
+offset_bottom = 560.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="BtnStart" type="Button" parent="UI/ButtonContainer" unique_id=603103847]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 1)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.55, 1)
+theme_override_fonts/font = ExtResource("4_font_garamond")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "⚔  Chọn Chương"
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1945505941]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -40.0
+offset_right = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.5, 0.45, 0.35, 0.35)
+theme_override_fonts/font = ExtResource("3_font_lora")
+theme_override_font_sizes/font_size = 14
+text = "v0.1.0"
+horizontal_alignment = 2

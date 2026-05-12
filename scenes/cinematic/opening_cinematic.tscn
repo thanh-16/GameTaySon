@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bcinematic001"]
+
+[ext_resource type="Script" uid="uid://by8mcyi254u6c" path="res://scenes/cinematic/opening_cinematic.gd" id="1_cine"]
+[ext_resource type="Texture2D" uid="uid://djeu6xx3xk46l" path="res://assets/textures/cinematic/burning_city.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://dlgmfiabkgfeq" path="res://assets/fonts/Lora.ttf" id="3_font_lora"]
+[ext_resource type="FontFile" uid="uid://dfm02ewdloupu" path="res://assets/fonts/EBGaramond.ttf" id="4_font_garamond"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fire"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 5, 1)
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 40.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, -25, 0)
+scale_max = 3.5
+color = Color(1, 0.5, 0.12, 0.65)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ash2"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 10, 1)
+direction = Vector3(0.3, -1, 0)
+spread = 40.0
+initial_velocity_min = 8.0
+initial_velocity_max = 30.0
+gravity = Vector3(4, -6, 0)
+scale_min = 0.3
+scale_max = 2.0
+color = Color(0.85, 0.5, 0.2, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_text_bg"]
+content_margin_left = 50.0
+content_margin_top = 35.0
+content_margin_right = 50.0
+content_margin_bottom = 35.0
+bg_color = Color(0.03, 0.02, 0.01, 0.65)
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.6, 0.45, 0.2, 0.25)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="OpeningCinematic" type="Control" unique_id=854989753]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cine")
+
+[node name="BlackBG" type="ColorRect" parent="." unique_id=1402777395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.01, 0.01, 1)
+
+[node name="BackgroundTexture" type="TextureRect" parent="." unique_id=1296311095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1564038823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="FireParticles" type="GPUParticles2D" parent="." unique_id=49851103]
+position = Vector2(640, 600)
+emitting = false
+amount = 80
+lifetime = 3.0
+visibility_rect = Rect2(-640, -600, 1280, 600)
+process_material = SubResource("ParticleProcessMaterial_fire")
+
+[node name="AshParticles" type="GPUParticles2D" parent="." unique_id=1483933793]
+position = Vector2(640, 720)
+amount = 35
+lifetime = 6.0
+visibility_rect = Rect2(-640, -720, 1280, 720)
+process_material = SubResource("ParticleProcessMaterial_ash2")
+
+[node name="StoryContainer" type="CenterContainer" parent="." unique_id=1354136086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoryPanel" type="PanelContainer" parent="StoryContainer" unique_id=1619863897]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_text_bg")
+
+[node name="StoryLabel" type="RichTextLabel" parent="StoryContainer/StoryPanel" unique_id=413373980]
+custom_minimum_size = Vector2(520, 130)
+layout_mode = 2
+theme_override_colors/default_color = Color(0.93, 0.87, 0.68, 1)
+theme_override_fonts/normal_font = ExtResource("3_font_lora")
+theme_override_fonts/bold_font = ExtResource("4_font_garamond")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="." unique_id=1944217486]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.7, 0.6, 0.4, 0.6)
+theme_override_fonts/font = ExtResource("3_font_lora")
+theme_override_font_sizes/font_size = 16
+text = "BỎ QUA ▸▸"
+flat = true
+
+[node name="ContinueLabel" type="Label" parent="." unique_id=1386528956]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -60.0
+offset_right = 140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8, 0.7, 0.45, 0.9)
+theme_override_fonts/font = ExtResource("3_font_lora")
+theme_override_font_sizes/font_size = 20
+text = "Chạm để tiếp tục"
+horizontal_alignment = 1

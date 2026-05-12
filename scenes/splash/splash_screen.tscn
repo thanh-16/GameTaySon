@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bsplash001"]
+
+[ext_resource type="Script" uid="uid://lrltfm73bme0" path="res://scenes/splash/splash_screen.gd" id="1_splash"]
+[ext_resource type="Texture2D" uid="uid://brtucu7joqp4n" path="res://assets/textures/splash/dai_viet_logo.png" id="3_logo"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ash"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 10, 1)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+gravity = Vector3(3, -20, 0)
+scale_min = 0.8
+scale_max = 3.0
+color = Color(1, 0.6, 0.15, 0.6)
+
+[node name="SplashScreen" type="Control" unique_id=906315516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_splash")
+
+[node name="BlackBG" type="ColorRect" parent="." unique_id=2005866770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AshParticles" type="GPUParticles2D" parent="." unique_id=1403002847]
+position = Vector2(640, 720)
+emitting = false
+amount = 80
+lifetime = 3.0
+speed_scale = 1.5
+visibility_rect = Rect2(-640, -720, 1280, 720)
+process_material = SubResource("ParticleProcessMaterial_ash")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=251128828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2140537824]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LogoTexture" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=812225524]
+custom_minimum_size = Vector2(450, 310)
+layout_mode = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5

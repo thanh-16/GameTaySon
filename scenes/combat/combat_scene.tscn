@@ -1,0 +1,384 @@
+[gd_scene format=3 uid="uid://cwd71t04t2mou"]
+
+[ext_resource type="FontFile" uid="uid://dfm02ewdloupu" path="res://assets/fonts/EBGaramond.ttf" id="2_font"]
+
+
+[sub_resource type="StyleBoxFlat" id="atkbtn_normal"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7, 0.15, 0.1, 0.85)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="atkbtn_hover"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9, 0.25, 0.15, 0.95)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="skillbtn_normal"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.4, 0.7, 0.85)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="skillbtn_hover"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.15, 0.5, 0.85, 0.95)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="skillqbtn_normal"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.75, 0.35, 0.05, 0.88)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="skillqbtn_hover"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.92, 0.52, 0.08, 0.98)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="skilleben_normal"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.45, 0.72, 0.88)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="skilleben_hover"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.6, 0.92, 0.98)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="jumpbtn_normal"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2, 0.55, 0.2, 0.85)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="jumpbtn_hover"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3, 0.7, 0.3, 0.95)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[node name="CombatScene" type="Control" unique_id=150983388]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="." unique_id=711888037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="ViewportContainer" unique_id=2115281353]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="GameWorld" type="Node2D" parent="ViewportContainer/SubViewport" unique_id=1435002339]
+
+[node name="BackgroundLayer" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=362249770]
+z_index = -80
+
+[node name="MidgroundLayer" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1844631820]
+z_index = -40
+
+[node name="GroundLayer" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1981408171]
+
+[node name="TerrainObjects" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1298834033]
+z_index = 2
+
+[node name="MapDecoration" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1483414676]
+z_index = 3
+
+[node name="Enemies" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=267271547]
+z_index = 5
+
+[node name="Player" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1641856631]
+z_index = 10
+position = Vector2(200, 500)
+
+[node name="Shadow" type="Sprite2D" parent="ViewportContainer/SubViewport/GameWorld/Player" unique_id=504303609]
+modulate = Color(0, 0, 0, 0.3)
+position = Vector2(0, 4)
+scale = Vector2(1.2, 0.4)
+
+[node name="Camera2D" type="Camera2D" parent="ViewportContainer/SubViewport/GameWorld/Player" unique_id=1844039371]
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_left_margin = 0.3
+
+[node name="Effects" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1456761240]
+z_index = 90
+
+[node name="ForegroundLayer" type="Node2D" parent="ViewportContainer/SubViewport/GameWorld" unique_id=1968136480]
+z_index = 100
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1556740517]
+layer = 10
+
+[node name="UI" type="Control" parent="UILayer" unique_id=1347270902]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ZoneLabel" type="Label" parent="UILayer/UI" unique_id=889816669]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 36.0
+offset_right = 150.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.05, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="UILayer/UI" unique_id=1438317302]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 62.0
+offset_right = 80.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_colors/font_shadow_color = Color(0.2, 0.05, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="DamageContainer" type="Control" parent="UILayer/UI" unique_id=2084147153]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="BossBar" type="ProgressBar" parent="UILayer/UI" unique_id=780166151]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 680.0
+offset_right = 200.0
+offset_bottom = 695.0
+grow_horizontal = 2
+value = 100.0
+show_percentage = false
+
+[node name="BossName" type="Label" parent="UILayer/UI" unique_id=1909798229]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 660.0
+offset_right = 100.0
+offset_bottom = 678.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.2, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "⚔ TƯỚNG MÔNG CỔ"
+horizontal_alignment = 1
+
+[node name="JoystickArea" type="Control" parent="UILayer/UI" unique_id=517983737]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="JoystickBG" type="ColorRect" parent="UILayer/UI/JoystickArea" unique_id=1801956840]
+visible = false
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+color = Color(1, 1, 1, 0.15)
+
+[node name="JoystickKnob" type="ColorRect" parent="UILayer/UI/JoystickArea" unique_id=480235415]
+visible = false
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 36.0
+color = Color(1, 1, 1, 0.45)
+
+[node name="AttackBtn" type="Button" parent="UILayer/UI" unique_id=1185540601]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -90.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("atkbtn_normal")
+theme_override_styles/pressed = SubResource("atkbtn_hover")
+theme_override_styles/hover = SubResource("atkbtn_hover")
+text = "⚔"
+
+[node name="SkillBtn" type="Button" parent="UILayer/UI" unique_id=65421816]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -75.0
+offset_right = -165.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("skillbtn_normal")
+theme_override_styles/pressed = SubResource("skillbtn_hover")
+theme_override_styles/hover = SubResource("skillbtn_hover")
+text = "🌀"
+
+[node name="SkillQBtn" type="Button" parent="UILayer/UI" unique_id=165421817]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -75.0
+offset_right = -100.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("skillqbtn_normal")
+theme_override_styles/pressed = SubResource("skillqbtn_hover")
+theme_override_styles/hover = SubResource("skillqbtn_hover")
+text = "💨"
+
+[node name="SkillEBtn" type="Button" parent="UILayer/UI" unique_id=265421818]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -145.0
+offset_right = -165.0
+offset_bottom = -85.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("skilleben_normal")
+theme_override_styles/pressed = SubResource("skilleben_hover")
+theme_override_styles/hover = SubResource("skilleben_hover")
+text = "🌀"
+
+[node name="JumpBtn" type="Button" parent="UILayer/UI" unique_id=1828896799]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -145.0
+offset_right = -100.0
+offset_bottom = -85.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("jumpbtn_normal")
+theme_override_styles/pressed = SubResource("jumpbtn_hover")
+theme_override_styles/hover = SubResource("jumpbtn_hover")
+text = "⬆"
